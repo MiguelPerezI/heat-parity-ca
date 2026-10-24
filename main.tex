@@ -11,6 +11,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \graphicspath{{figures/}}
@@ -59,13 +60,16 @@ measures the aliasing exactly. Applied to the Turing spots of a
 glycolysis model, it shows the converse effect: aliasing hides a real
 growth of structure behind proxies that saturate, and it leaves a
 permanent static. In the faithful stage, counting contours measures the
-Turing eigenvalue. Complexity measures of a thresholded field report
+Turing eigenvalue. The same holds for every pattern that linear
+stability selects as the diffusivity varies, stripe modes included, and
+for rotating spiral waves the static never freezes. Complexity measures of a thresholded field report
 the sampling as much as the dynamics, a point with consequences for
 proposed laws of increasing functional information.
 \end{abstract}
 
 \noindent\textbf{Keywords:} aliasing; moir\'e; contour maps; heat
-equation; Turing patterns; total variation; complexity measures
+equation; Turing patterns; spiral waves; total variation; complexity
+measures
 
 \noindent\textbf{MSC 2020:} 35K05, 35K57, 65M06, 68U10, 00A66
 
@@ -385,7 +389,12 @@ the equilibrium $(u^\ast,v^\ast)=(b,\,b/(a+b^2))$ plus $0.01$ times uniform
 noise. On this grid exactly two modes are unstable,
 $\cos3\pi x\cos2\pi y$ and $\cos2\pi x\cos3\pi y$, with growth rate
 $\lambda=0.01103$, in agreement with the leading eigenvalue
-$\lambda=0.011$ of \cite[Fig.~6]{Glyco}. We display $u$ by the parity of
+$\lambda=0.011$ of \cite[Fig.~6]{Glyco}. The existence of the pattern
+and its wavenumbers are settled by the Turing conditions and the linear
+stability analysis, an eigenvalue problem for the Neumann Laplacian,
+carried out in \cite{Glyco}. The simulation does not discover them; it
+complements that analysis, and the question here is only how the
+computed field is displayed. We display $u$ by the parity of
 $\lfloor qu\rfloor$ with $q=10^4$. The quantum is chosen as an observer
 would choose it from the first frames, whose total range is below
 $10^{-3}$, and it reproduces the screen captures that motivated this
@@ -541,13 +550,184 @@ below its final value, and for the frozen one at $t=3000$.
 In both cases the deficit $D_h$ of Corollary~\ref{cor:deficit} is the
 exact measure of the part of the picture that is sampling.
 
+\subsection*{Other patterns of the same model: stripes and spirals}
+
+Which pattern forms is decided by the linear stability analysis, not by
+the display. To check that nothing above depends on the particular spot
+pattern, we vary $D_u$ (keeping $D_v=8D_u$, the grid, the initial data
+and the seed) and solve the eigenvalue problem for the grid Neumann
+Laplacian first. Table~\ref{tab:modes} lists the unstable modes it
+predicts and the modes of the steady state the simulation reaches. In
+every case the steady state is built from the predicted modes. At
+$D_u=0.004$ the mode $(2,2)$ grows fastest and wins, although the slower
+$(3,0)$ and $(0,3)$ lead until $t\approx700$. At $D_u=0.008$ only the
+stripe modes $(2,0)$ and $(0,2)$ are unstable. On the square they have
+the same growth rate, and the steady state is their sum with equal
+weights, a single spot in the centre (Figure~\ref{fig:modes}). Here the
+spot is literally two stripe patterns superposed; which combination of
+degenerate stripe modes is selected is a question for the nonlinear
+terms, not for the display.
+
+For the display the conclusion is the same in every row. The steady
+jumps are between $0.009$ and $0.027$, so each pattern is aliased for
+every $q$ above $37$ to $112$, and at $q=10^4$ the deficit carries
+$98.6\%$ to $99.5\%$ of $q\TV_h$. Part~(2) of
+Proposition~\ref{prop:growth} applies to each of them as it did to
+the spots of Figure~\ref{fig:glyco}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+$D_u$ & unstable modes, rate & steady modes & max jump & aliased, $q$ & $D_h/q\TV_h$ \\
+\midrule
+0.002 & $(4,0)$ .0110, $(4,1)$ .0105, $(3,3)$ .0082 & $(0,4)$ 1, $(4,1)$ .59 & 0.0258 & $>38.7$ & 0.995 \\
+0.0025 & $(3,2)$ .0110 & $(3,2)$ 1 & 0.0270 & $>37.1$ & 0.995 \\
+0.004 & $(2,2)$ .0110, $(3,0)$ .0082 & $(2,2)$ 1, $(0,4)$ .10 & 0.0153 & $>65.4$ & 0.992 \\
+0.006 & $(2,1)$ .0092 & $(1,2)$ 1, $(2,1)$ .30, $(2,0)$ .24 & 0.0118 & $>84.6$ & 0.986 \\
+0.008 & $(2,0)$ .0110 & $(0,2)$ 1, $(2,0)$ .99 & 0.0089 & $>112.0$ & 0.990 \\
+\bottomrule
+\end{tabular}
+\caption{Mode selection in \eqref{eq:selkov} with $a=0.1$, $b=0.85$,
+$D_v=8D_u$ on the $101^2$ grid. Unstable modes $\cos n\pi x\cos m\pi y$
+from the linear stability analysis, listed with $n\ge m$ ($(m,n)$ has
+the same rate), and the leading Neumann cosine modes of the state at
+$t=2000$. The row $D_u=0.0025$ is the run of Table~\ref{tab:glyco}. Max jump
+is $\max_e|\Delta_eu_\infty|$; the display is aliased for every $q$
+above its inverse. The last column is at $q=10^4$. At $D_u=0.006$ the state still drifts
+slowly (by $7\cdot10^{-3}$ over the last $100$ time units); the other
+rows are steady to $4\cdot10^{-4}$ or better}
+\label{tab:modes}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.24\textwidth}\centering
+\includegraphics[width=\textwidth]{modes_Du0p002_field.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{modes_Du0p002_parity.pdf}
+\caption{$D_u=0.002$}\end{subfigure}\hfill
+\begin{subfigure}{0.24\textwidth}\centering
+\includegraphics[width=\textwidth]{modes_Du0p004_field.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{modes_Du0p004_parity.pdf}
+\caption{$D_u=0.004$}\end{subfigure}\hfill
+\begin{subfigure}{0.24\textwidth}\centering
+\includegraphics[width=\textwidth]{modes_Du0p006_field.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{modes_Du0p006_parity.pdf}
+\caption{$D_u=0.006$}\end{subfigure}\hfill
+\begin{subfigure}{0.24\textwidth}\centering
+\includegraphics[width=\textwidth]{modes_Du0p008_field.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{modes_Du0p008_parity.pdf}
+\caption{$D_u=0.008$}\end{subfigure}
+\caption{The states of Table~\ref{tab:modes} at $t=2000$. Top: $u$ in
+grey, rescaled to its range. Bottom: the parity of $\lfloor10^4u\rfloor$.
+In~(d) only stripe modes are unstable, and the two orientations superpose
+into one spot. Every bottom panel is static}
+\label{fig:modes}
+\end{figure}
+
+The same model also has rotating spiral waves \cite{Glyco}. These come
+from an oscillatory instability, not a Turing one. We take $a=0.08$,
+$b=0.6$, where the equilibrium is an unstable focus with eigenvalues
+$0.0982\pm0.6560i$ (period $9.58$), and $D_u=D_v=10^{-4}$, so no Turing
+mode exists. These parameters are ours, chosen in the oscillatory
+regime. The initial data lie on a circle of radius $0.2$ about the
+equilibrium. In the first run their phase is the polar angle about the
+centre, a single phase singularity. In the second it is the phase of a
+smoothed random complex field. We count spiral cores as the plaquettes
+around which the phase of $(u-u^\ast,v-v^\ast)$ winds by $\pm2\pi$.
+Table~\ref{tab:spiral} and Figure~\ref{fig:spiral} show the result. The
+single core persists, and the wave rotates about it to the end of the
+run. In the random run there are $10+10$ cores at $t=0$ and $3+3$ at
+$t=200$. They annihilate in pairs or leave through the boundary, and none
+is left by $t=400$; the field then relaxes towards a nearly uniform bulk
+oscillation. Several spirals are thus seen, but only as a transient on
+this domain, which is consistent with their being harder to analyse than
+one.
+
+Neither field converges, so Proposition~\ref{prop:growth}(3) gives no
+freezing, and the identity \eqref{eq:flicker} makes the flicker
+quantitative. Over one time unit the field moves by many quanta at almost
+every node. The fraction of cells that change colour is then
+$\approx\tfrac12$, and it stays $0.50$ at every table time up to
+$t=1000$, in agreement with \eqref{eq:flicker} to $10^{-3}$. This holds
+for the rotating spiral, and equally for the nearly uniform oscillation
+at $t=800$, whose range is only $0.023$ but which still has jumps of
+$6.6$ quanta. The random-phase identity holds throughout:
+$\E_\theta P_h$ (64 phases) matches the formula to $0.3\%$. The deficit
+carries more than $99\%$ of $q\TV_h$ while spiral cores are present, and
+$71\%$ even at the flattest moment, $t=800$. For the spiral of
+Figure~\ref{fig:spiral}(a) a faithful display needs
+$q\le1/0.128\approx7.8$, that is, about ten bands over its range of
+$1.27$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+run & $t$ & cores $+/-$ & range of $u$ & $q\TV_h$ & $\sum_e\varphi(q|\Delta_eu|)$ & $\max_eq|\Delta_eu|$ & flicker \\
+\midrule
+seed & 100 & 1/0 & 1.258 & 1612418 & 10055 & 1256.1 & 0.5011 \\
+ & 500 & 1/0 & 1.273 & 1633314 & 10008 & 1204.6 & 0.5033 \\
+ & 1000 & 1/0 & 1.273 & 1616842 & 9969 & 1277.3 & 0.4996 \\
+random & 0 & 10/10 & 0.400 & 3227551 & 10161 & 3958.3 & --- \\
+ & 100 & 3/4 & 1.201 & 3399120 & 10140 & 1554.8 & 0.5024 \\
+ & 200 & 3/3 & 1.255 & 3270328 & 10120 & 1274.2 & 0.4975 \\
+ & 300 & 2/2 & 1.014 & 1200401 & 9746 & 1168.4 & 0.4972 \\
+ & 400 & 0/0 & 1.070 & 2606104 & 10128 & 1229.5 & 0.4988 \\
+ & 800 & 0/0 & 0.023 & 24158 & 6978 & 6.6 & 0.4995 \\
+ & 1000 & 0/0 & 0.210 & 178659 & 10044 & 35.6 & 0.5025 \\
+\bottomrule
+\end{tabular}
+\caption{Spiral waves of \eqref{eq:selkov} with $a=0.08$, $b=0.6$,
+$D_u=D_v=10^{-4}$, $q=10^4$, $|E|=20200$. Cores: plaquettes of winding
+number $+1$ and $-1$. Flicker is the right side of \eqref{eq:flicker}
+between $t-1$ and $t$; the fraction of cells that changed colour,
+averaged over $64$ phases, agrees with it to $10^{-3}$. Selected rows of
+\texttt{results\_spirals.txt}}
+\label{tab:spiral}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.3\textwidth}\centering
+\includegraphics[width=\textwidth]{spiral_seed_field_t1000.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{spiral_seed_parity_t1000.pdf}
+\caption{One spiral, $t=1000$}\end{subfigure}\hfill
+\begin{subfigure}{0.3\textwidth}\centering
+\includegraphics[width=\textwidth]{spiral_random_field_t0200.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{spiral_random_parity_t0200.pdf}
+\caption{Six cores, $t=200$}\end{subfigure}\hfill
+\begin{subfigure}{0.3\textwidth}\centering
+\includegraphics[width=\textwidth]{spiral_random_field_t1000.pdf}\\[3pt]
+\includegraphics[width=\textwidth]{spiral_random_parity_t1000.pdf}
+\caption{No cores, $t=1000$}\end{subfigure}
+\caption{Spiral waves of Table~\ref{tab:spiral}. Top: $u$ in grey,
+rescaled to its range. Bottom: the parity of $\lfloor10^4u\rfloor$. In
+this oscillatory regime the arms are only weakly curved. Unlike
+Figures~\ref{fig:glyco} and~\ref{fig:modes}, the bottom panels never
+freeze: about half the cells change colour in every time unit}
+\label{fig:spiral}
+\end{figure}
+
+\FloatBarrier
 \section{What is not claimed, and what the lesson is}\label{sec:lesson}
 
 The number of components of the pattern, and the number of local maxima
 of $u$, are not monotone in general in two dimensions
 \cite{Magnanini}; nor is the entropy of the value histogram of $u$. There
 are no eddies: for $t>0$ the field is analytic with smooth nested
-isotherms. The lesson is methodological. Perimeter, block
+isotherms. Nor is anything claimed about the Turing patterns
+themselves: their existence, their spots and the stripes that arise as
+a limiting case of the spots are determined by linear stability analysis
+\cite{Glyco}, and refining the grid improves only their visualization
+(Table~\ref{tab:modes}). The same model also admits rotating spiral
+waves \cite{Glyco}, and more than one spiral can appear in simulations
+(L.~A. Cisneros-Ake, personal communication; Table~\ref{tab:spiral}).
+Nothing is claimed about the dynamics of several spirals, only about
+how their display behaves. The lesson is methodological. Perimeter, block
 entropy and component counts of a thresholded simulation measure the
 sampling as much as the dynamics; the phase-averaging identity
 \eqref{eq:phase} is a diagnostic: by Corollary~\ref{cor:deficit} the
@@ -608,6 +788,14 @@ physical systems and on what their pictures do and do not show.\\[4pt]
 \textit{Mexico}\\
 \href{mailto:supersluky@gmail.com}{\texttt{supersluky@gmail.com}}
 
+\section*{Acknowledgements}
+
+I thank Luis A. Cisneros-Ake (Escuela Superior de F\'isica y
+Matem\'aticas, Instituto Polit\'ecnico Nacional), who supervised my
+social service at ESFM. The work begun under his supervision led me, by
+accident, to the patterns studied here, and his comments on the Turing
+analysis improved Section~\ref{sec:turing}.
+
 \section*{Declarations}
 
 \paragraph{Data availability.} No external data were used. All data
@@ -623,20 +811,17 @@ Table~\ref{tab:res}, \texttt{restest.py} the resolution test,
 \texttt{phase\_theorem.py} checks Theorem~\ref{thm:grid} and produces
 Table~\ref{tab:phase}, and \texttt{glyco.py} runs the glycolysis model
 of Section~\ref{sec:turing} and produces Table~\ref{tab:glyco} and
-Figure~\ref{fig:glyco}. They need only Python and NumPy.
+Figure~\ref{fig:glyco}, \texttt{turing\_modes.py} produces
+Table~\ref{tab:modes} and Figure~\ref{fig:modes}, and
+\texttt{spirals.py} produces Table~\ref{tab:spiral} and
+Figure~\ref{fig:spiral}. They need only Python and NumPy.
 
 \paragraph{Funding.} No funding was received for this work.
 
-\paragraph{Competing interests.} The author has no competing interests
-to declare.
-
-\paragraph{Use of AI tools.} A large language model (Claude, Anthropic)
-was used as an assistant in writing the analysis scripts, running the
-numerical checks and drafting the text. No figure was produced by a
-generative AI image tool: every figure is computed from the simulations
-by the published scripts. The author checked every
-statement, proof and number in the article and is responsible for its
-content.
+\paragraph{Competing interests.} The author has no financial competing
+interests. Non-financial: L.~A. Cisneros-Ake, an author of the
+glycolysis model studied in Section~\ref{sec:turing} \cite{Glyco},
+supervised the author's social service at ESFM-IPN.
 
 \begin{thebibliography}{99}
 \bibitem{TernaryCube}

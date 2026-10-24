@@ -7,6 +7,8 @@ FIGS = {  # source figure -> submission name, in the order the figures appear
     "parity_k150.pdf": "Fig1a.pdf", "parity_k1000.pdf": "Fig1b.pdf",
     "parity_res_N256_t003.pdf": "Fig2.pdf", "parity_late_N256.pdf": "Fig3b.pdf",
     **{f"glyco_{k}_t{t:04d}.pdf": f"Fig4{p}_{k}.pdf" for p, t in zip("abcd", (0, 200, 350, 1000)) for k in ("field", "parity")},
+    **{f"modes_Du{d}_{k}.pdf": f"Fig5{p}_{k}.pdf" for p, d in zip("abcd", ("0p002", "0p004", "0p006", "0p008")) for k in ("field", "parity")},
+    **{f"spiral_{r}_{k}_t{t:04d}.pdf": f"Fig6{p}_{k}.pdf" for p, (r, t) in zip("abc", (("seed", 1000), ("random", 200), ("random", 1000))) for k in ("field", "parity")},
 }
 SHARED = {"parity_k2000.pdf": ("Fig1c.pdf", "Fig3a.pdf")}  # one source file used in two figures
 

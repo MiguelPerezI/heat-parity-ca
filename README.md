@@ -70,8 +70,14 @@ Scripts: [`code/analyze.py`](code/analyze.py) (complexity measures against
 time, resolution tests), [`code/phase_theorem.py`](code/phase_theorem.py)
 (the random-phase identity checked against Monte-Carlo),
 [`code/glyco.py`](code/glyco.py) (the glycolysis Turing run, about 17 min),
-results in [`code/results_partI.txt`](code/results_partI.txt) and
-[`code/results_glyco.txt`](code/results_glyco.txt).
+[`code/turing_modes.py`](code/turing_modes.py) (mode selection by linear
+stability for other values of D_u: spots, and stripe modes that superpose
+into a spot), [`code/spirals.py`](code/spirals.py) (one and several
+rotating spiral waves in the oscillatory regime; the parity picture never
+freezes), results in [`code/results_partI.txt`](code/results_partI.txt),
+[`code/results_glyco.txt`](code/results_glyco.txt),
+[`code/results_modes.txt`](code/results_modes.txt) and
+[`code/results_spirals.txt`](code/results_spirals.txt).
 
 ## Running the code
 
@@ -87,7 +93,9 @@ python3.12 analyze.py                 # tables and frames (writes ../out/)
 python3.12 phase_theorem.py           # random-phase identity, discrete TVD
 python3.12 restest.py                 # resolution tests
 python3.12 glyco.py > results_glyco.txt   # glycolysis Turing run, writes ../figures/glyco_*.png
-python3.12 png2pdf.py ../figures/glyco_*.png
+for D in 0.002 0.004 0.006 0.008; do python3.12 turing_modes.py $D; done > results_modes.txt
+python3.12 spirals.py > results_spirals.txt    # about 15 min
+python3.12 png2pdf.py ../figures/glyco_*.png ../figures/modes_*.png ../figures/spiral_*.png
 ```
 
 `ASSESSMENT.md` is the original analysis of the frames and `PROPOSAL.md` the
